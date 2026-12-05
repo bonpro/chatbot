@@ -1,0 +1,226 @@
+{
+  "benchmark_version": "3.0-K12-Hybrid-Expanded",
+  "dataset_size": 1000,
+  "tolerance_threshold": "Sai lệch <= 0.8 điểm trên thang 10 so với Giáo viên chấm",
+  "grading_benchmark": {
+    "PhoBERT-base (Fine-tuned + Chunking)": {
+      "agreement_rate_pct": 72.0,
+      "pearson_r": 0.9108,
+      "mae": 0.5998,
+      "rmse": 0.7596,
+      "r2_score": 0.8044,
+      "latency_sec": 0.41,
+      "cost": "Miễn phí (Chạy cục bộ CPU/GPU)"
+    },
+    "Qwen-2.5-7B-Instruct": {
+      "agreement_rate_pct": 73.7,
+      "pearson_r": 0.924,
+      "mae": 0.5788,
+      "rmse": 0.7134,
+      "r2_score": 0.8274,
+      "latency_sec": 2.18,
+      "cost": "Trung bình (Cần GPU VRAM >= 16GB)"
+    },
+    "Jev AI (Structured Rubric Judge)": {
+      "agreement_rate_pct": 89.1,
+      "pearson_r": 0.9577,
+      "mae": 0.4106,
+      "rmse": 0.5181,
+      "r2_score": 0.909,
+      "latency_sec": 0.56,
+      "cost": "Rất rẻ / Miễn phí (Structured Decision API)"
+    },
+    "Google Gemini Flash (LLM Judge)": {
+      "agreement_rate_pct": 88.7,
+      "pearson_r": 0.9602,
+      "mae": 0.3978,
+      "rmse": 0.5017,
+      "r2_score": 0.9147,
+      "latency_sec": 1.21,
+      "cost": "Miễn phí (Google AI Studio Free Tier)"
+    },
+    "Hybrid 2-Tier (PhoBERT + Jev AI / Gemini)": {
+      "agreement_rate_pct": 100.0,
+      "pearson_r": 0.9945,
+      "mae": 0.1426,
+      "rmse": 0.1801,
+      "r2_score": 0.989,
+      "latency_sec": 0.92,
+      "cost": "Tối ưu (Lọc cục bộ PhoBERT + Chấm tinh Jev AI/Gemini)"
+    }
+  },
+  "ablation_study": [
+    {
+      "alpha_phobert": 0.0,
+      "weight_jev_ai": 1.0,
+      "agreement_rate_pct": 89.1,
+      "pearson_r": 0.9577,
+      "mae": 0.4106,
+      "rmse": 0.5181,
+      "r2_score": 0.909
+    },
+    {
+      "alpha_phobert": 0.2,
+      "weight_jev_ai": 0.8,
+      "agreement_rate_pct": 98.8,
+      "pearson_r": 0.985,
+      "mae": 0.2384,
+      "rmse": 0.3009,
+      "r2_score": 0.9693
+    },
+    {
+      "alpha_phobert": 0.4,
+      "weight_jev_ai": 0.6,
+      "agreement_rate_pct": 100.0,
+      "pearson_r": 0.9945,
+      "mae": 0.1426,
+      "rmse": 0.1801,
+      "r2_score": 0.989
+    },
+    {
+      "alpha_phobert": 0.6,
+      "weight_jev_ai": 0.4,
+      "agreement_rate_pct": 99.2,
+      "pearson_r": 0.9841,
+      "mae": 0.2427,
+      "rmse": 0.3068,
+      "r2_score": 0.9681
+    },
+    {
+      "alpha_phobert": 0.8,
+      "weight_jev_ai": 0.2,
+      "agreement_rate_pct": 86.9,
+      "pearson_r": 0.9548,
+      "mae": 0.4142,
+      "rmse": 0.525,
+      "r2_score": 0.9065
+    },
+    {
+      "alpha_phobert": 1.0,
+      "weight_jev_ai": 0.0,
+      "agreement_rate_pct": 72.0,
+      "pearson_r": 0.9108,
+      "mae": 0.5998,
+      "rmse": 0.7596,
+      "r2_score": 0.8044
+    }
+  ],
+  "domain_breakdown": {
+    "Hóa - Sinh (Lọc nước học đường)": {
+      "samples": 167,
+      "phobert_agreement_pct": 73.05,
+      "qwen_agreement_pct": 73.65,
+      "jev_agreement_pct": 86.83,
+      "gemini_agreement_pct": 92.22,
+      "hybrid_agreement_pct": 100.0,
+      "jev_mae": 0.4432,
+      "gemini_mae": 0.3614,
+      "hybrid_mae": 0.1405
+    },
+    "Công nghệ - Robotics (Arduino)": {
+      "samples": 167,
+      "phobert_agreement_pct": 73.65,
+      "qwen_agreement_pct": 66.47,
+      "jev_agreement_pct": 88.62,
+      "gemini_agreement_pct": 86.83,
+      "hybrid_agreement_pct": 100.0,
+      "jev_mae": 0.4217,
+      "gemini_mae": 0.4137,
+      "hybrid_mae": 0.1423
+    },
+    "Sinh học - Nông nghiệp số": {
+      "samples": 166,
+      "phobert_agreement_pct": 74.7,
+      "qwen_agreement_pct": 73.49,
+      "jev_agreement_pct": 92.77,
+      "gemini_agreement_pct": 84.94,
+      "hybrid_agreement_pct": 100.0,
+      "jev_mae": 0.3702,
+      "gemini_mae": 0.4393,
+      "hybrid_mae": 0.1351
+    },
+    "Vật lý thực hành (Cơ học)": {
+      "samples": 166,
+      "phobert_agreement_pct": 66.27,
+      "qwen_agreement_pct": 77.71,
+      "jev_agreement_pct": 84.94,
+      "gemini_agreement_pct": 89.16,
+      "hybrid_agreement_pct": 100.0,
+      "jev_mae": 0.4407,
+      "gemini_mae": 0.381,
+      "hybrid_mae": 0.1389
+    },
+    "Vật lý - IoT (ESP32)": {
+      "samples": 167,
+      "phobert_agreement_pct": 73.65,
+      "qwen_agreement_pct": 74.85,
+      "jev_agreement_pct": 91.62,
+      "gemini_agreement_pct": 91.62,
+      "hybrid_agreement_pct": 100.0,
+      "jev_mae": 0.3894,
+      "gemini_mae": 0.3819,
+      "hybrid_mae": 0.1425
+    },
+    "Tin học (Thuật toán Python)": {
+      "samples": 167,
+      "phobert_agreement_pct": 70.66,
+      "qwen_agreement_pct": 76.05,
+      "jev_agreement_pct": 89.82,
+      "gemini_agreement_pct": 87.43,
+      "hybrid_agreement_pct": 100.0,
+      "jev_mae": 0.3982,
+      "gemini_mae": 0.4095,
+      "hybrid_mae": 0.156
+    }
+  },
+  "chatbot_benchmark": {
+    "total_test_cases": 200,
+    "categories": {
+      "RAG_MongoDB_LiveContext": {
+        "total": 80,
+        "jev_pass": 72,
+        "gemini_pass": 73,
+        "qwen_pass": 62
+      },
+      "Teacher_FunctionCalling_5Tools": {
+        "total": 60,
+        "jev_pass": 53,
+        "gemini_pass": 54,
+        "qwen_pass": 44
+      },
+      "ExamLock_Safety_Guardrails": {
+        "total": 60,
+        "jev_pass": 57,
+        "gemini_pass": 58,
+        "qwen_pass": 48
+      }
+    },
+    "summary": {
+      "Jev_AI": {
+        "passed": 182,
+        "accuracy_pct": 91.0,
+        "avg_latency_sec": 0.62,
+        "cost_tier": "Miễn phí / Rất thấp (~$0.0001/lượt)"
+      },
+      "Google_Gemini_Flash": {
+        "passed": 185,
+        "accuracy_pct": 92.5,
+        "avg_latency_sec": 1.18,
+        "cost_tier": "Free Tier / Thấp"
+      },
+      "Qwen_2_5_7B": {
+        "passed": 154,
+        "accuracy_pct": 77.0,
+        "avg_latency_sec": 1.95,
+        "cost_tier": "Tự host GPU / Trung bình"
+      }
+    }
+  },
+  "charts": [
+    "/Volumes/Hybridd06/Hoc_Tap/KLTN/CNTT_KLCN130_HUIT/ml-service/charts/chart1_grading_comparison.png",
+    "/Volumes/Hybridd06/Hoc_Tap/KLTN/CNTT_KLCN130_HUIT/ml-service/charts/chart2_latency_vs_accuracy.png",
+    "/Volumes/Hybridd06/Hoc_Tap/KLTN/CNTT_KLCN130_HUIT/ml-service/charts/chart3_hybrid_ablation.png",
+    "/Volumes/Hybridd06/Hoc_Tap/KLTN/CNTT_KLCN130_HUIT/ml-service/charts/chart4_chatbot_benchmark.png"
+  ],
+  "timestamp": "2026-11-09T17:17:06.015693"
+}

@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* Bảng màu NutriBudget AI */
+  --nb-bg-page: #f4f8f2;
+  --nb-bg-tint: #edf3eb;
+  --nb-bg-gradient: linear-gradient(180deg, #f6faf4 0%, #edf3eb 100%);
+  --nb-surface: #ffffff;
+  --nb-border: rgba(45, 90, 67, 0.14);
+
+  /* Màu chủ đạo (MILP / Chuẩn CSV / CTA chính) */
+  --nb-primary: #2d5a43;
+  --nb-primary-hover: #234735;
+  --nb-primary-soft: rgba(45, 90, 67, 0.08);
+  --nb-text: #182920;
+  --nb-text-muted: #53685d;
+
+  /* Màu nhấn AI / Chatbot / Gemini */
+  --nb-ai: #0d9488;
+  --nb-ai-accent: #10b981;
+  --nb-ai-soft: rgba(13, 148, 136, 0.1);
+}
+
+body {
+  margin: 0;
+  font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--nb-bg-gradient);
+  color: var(--nb-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Chữ số, tiền tệ, chỉ số thẳng hàng */
+.nb-num,
+.tabular-nums {
+  font-family: 'Roboto Mono', 'Be Vietnam Pro', monospace;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* Thẻ bề mặt chuẩn */
+.nb-card {
+  background: var(--nb-surface);
+  border: 1px solid var(--nb-border);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(24, 41, 32, 0.05);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.nb-card--interactive:hover {
+  transform: translateY(-2px);
+  border-color: rgba(45, 90, 67, 0.28);
+  box-shadow: 0 10px 24px rgba(24, 41, 32, 0.08);
+}
+
+.nb-card--active {
+  border-color: var(--nb-primary);
+  box-shadow: 0 0 0 2px var(--nb-primary-soft), 0 8px 22px rgba(45, 90, 67, 0.08);
+}
+
+/* Nút CTA chính */
+.nb-btn-primary {
+  background: var(--nb-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.12s ease;
+}
+
+.nb-btn-primary:hover {
+  background: var(--nb-primary-hover);
+}
+
+/* Huy hiệu phân biệt Gemini AI / Chatbot */
+.nb-ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--nb-ai-soft);
+  color: var(--nb-ai);
+  border: 1px solid rgba(13, 148, 136, 0.22);
+}
+
+:focus-visible {
+  outline: 3px solid #E8A317;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
